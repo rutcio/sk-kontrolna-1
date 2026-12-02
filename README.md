@@ -6,7 +6,7 @@ Aktywa pieniężne · rozrachunki · obrót materiałowy i towarowy · środki t
 
 | Strona | Co jest |
 |---|---|
-| [Start](https://rutcio.github.io/sk-kontrolna-1/) | przegląd tematów, zadania z kursu warte powtórki |
+| [Start](https://rutcio.github.io/sk-kontrolna-1/) | przegląd tematów |
 | [Test](https://rutcio.github.io/sk-kontrolna-1/test.html) | 66 pytań jednokrotnego wyboru z wyjaśnieniami, filtr tematów |
 | [Dekretacja](https://rutcio.github.io/sk-kontrolna-1/dekretacja.html) | 78 operacji — wpisujesz konta Wn/Ma, strona sprawdza i tłumaczy |
 | [Zadania](https://rutcio.github.io/sk-kontrolna-1/zadania.html) | 10 zadań ze sprawdzaniem wyników i pełnym rozwiązaniem |
