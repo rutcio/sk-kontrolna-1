@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test — kontrolna nr 1</title>
+<title>Test — ćwiczenia z rachunkowości</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--accent-soft)"/><path d="M8 10h14M15 10v12" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Kontrolna nr 1<small>Rachunkowość · kurs SK</small></span></a>
+  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--accent-soft)"/><path d="M8 10h14M15 10v12" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Rachunkowość<small>ćwiczenia</small></span></a>
   <nav class="nav" aria-label="Strony"><a href="./">Start</a><a href="test.html" aria-current="page">Test</a><a href="dekretacja.html">Dekretacja</a><a href="zadania.html">Zadania</a></nav>
 </div></header>
 
@@ -58,7 +58,7 @@ document.getElementById('check').addEventListener('click',()=>{const v=vis();con
  render();const p=Math.round(s/v.length*100);
  result.hidden=false;result.innerHTML=`<div class="row" style="justify-content:space-between"><div><div class="small">Wynik${filter==='all'?'':' · '+TOPICS[filter].n}</div><div class="total">${s} / ${v.length} <span class="muted" style="font-size:18px;font-weight:600">${p}%</span></div></div><a class="btn ghost" href="#list" id="firstbad">Do pierwszego błędu</a></div>${filter==='all'?meters(by):''}`;
  const fbad=v.find(i=>ans[i]!==QZ[i].a);const fb=document.getElementById('firstbad');if(fbad===undefined)fb.remove();else fb.onclick=e=>{e.preventDefault();document.getElementById('q'+fbad).scrollIntoView({behavior:'smooth',block:'center'})};
- if(v.some(i=>ans[i]!==undefined))store.set('test',{s,n:v.length,f:filter,ts:Date.now()});result.scrollIntoView({behavior:'smooth',block:'start'})});
+ result.scrollIntoView({behavior:'smooth',block:'start'})});
 document.getElementById('reset').addEventListener('click',()=>{vis().forEach(i=>{delete ans[i];delete done[i]});result.hidden=true;render();window.scrollTo({top:0,behavior:'smooth'})});
 const mix=document.getElementById('mix');
 mix.addEventListener('click',()=>{const on=mix.getAttribute('aria-pressed')!=='true';mix.setAttribute('aria-pressed',on);order=on?shuffle(QZ.map((_,i)=>i)):QZ.map((_,i)=>i);render()});

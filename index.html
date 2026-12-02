@@ -3,25 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kontrolna nr 1 — przygotowanie</title>
-<meta name="description" content="Test, ćwiczenie dekretacji i zadania z rozwiązaniami przed pracą kontrolną nr 1 z rachunkowości: aktywa pieniężne, rozrachunki, obrót materiałowy i towarowy, środki trwałe.">
+<title>Ćwiczenia z rachunkowości</title>
+<meta name="description" content="Test, ćwiczenie dekretacji i zadania z rozwiązaniami: aktywa pieniężne, rozrachunki, obrót materiałowy i towarowy, środki trwałe.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--accent-soft)"/><path d="M8 10h14M15 10v12" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Kontrolna nr 1<small>Rachunkowość · kurs SK</small></span></a>
+  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--accent-soft)"/><path d="M8 10h14M15 10v12" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Rachunkowość<small>ćwiczenia</small></span></a>
   <nav class="nav" aria-label="Strony"><a href="./" aria-current="page">Start</a><a href="test.html">Test</a><a href="dekretacja.html">Dekretacja</a><a href="zadania.html">Zadania</a></nav>
 </div></header>
 
-<main class="wrap">
+<main class="wrap" style="padding-bottom:48px">
   <div class="hero">
     <div>
-      <h1>Przygotowanie do pracy kontrolnej nr&nbsp;1 z rachunkowości</h1>
-      <p class="lead">Test, ćwiczenie dekretacji i zadania w formacie kontrolnej — każda odpowiedź sprawdza się od razu, a pod każdym błędem jest wyjaśnienie.</p>
-      <div class="when"><span><i></i>6 grudnia, godz. 9:00</span><span><i></i>2 zadania, 60 minut</span></div>
-      <div class="row"><a class="btn" href="test.html">Zacznij od testu</a><a class="btn ghost" href="zadania.html">Przejdź do zadań</a></div>
+      <h1>Ćwiczenia z rachunkowości</h1>
+      <p class="lead">Aktywa pieniężne, rozrachunki, obrót materiałowy i towarowy, środki trwałe. Test, dekretacja i zadania — każda odpowiedź sprawdza się od razu, a pod każdym błędem jest wyjaśnienie.</p>
+      <div class="row" style="margin-top:24px"><a class="btn" href="test.html">Zacznij od testu</a><a class="btn ghost" href="zadania.html">Przejdź do zadań</a></div>
     </div>
     <div class="art">
       <svg class="tacc" viewBox="0 0 440 320" role="img" aria-label="Konto T 130-1 Rachunek bieżący z saldem początkowym, obrotami i saldem końcowym">
@@ -59,21 +58,6 @@
     </table></div>
   </section>
 
-  <section>
-    <h2>Na samej kontrolnej</h2>
-    <div class="tips" style="margin-top:14px">
-      <div class="card"><ul>
-        <li>Najpierw otwórz wszystkie konta z saldem początkowym (Sp), potem numeruj operacje tak samo w zestawieniu i na kontach T.</li>
-        <li>Pisz wzór przed liczbą, np. „wskaźnik = (800 + 4 500) ÷ (40 000 + 60 000) = 5,3%” — tok rozwiązania widać wtedy nawet przy błędzie rachunkowym.</li>
-        <li>Sprawdzaj ilości: kg/szt. w magazynie × cena ewidencyjna = saldo 310/330.</li>
-      </ul></div>
-      <div class="card"><ul>
-        <li>Dwa zadania na 60 minut — orientacyjnie po 25 minut i 10 minut na sprawdzenie.</li>
-        <li>Na koniec zamknij konta (Sk) i odpowiedz na wszystkie polecenia — o interpretacji sald łatwo zapomnieć.</li>
-        <li>Nie pamiętasz dokładnie konta — pisz numer i nazwę, np. „249-2 Rozliczenie niedoborów”.</li>
-      </ul></div>
-    </div>
-  </section>
 
   <section>
     <h2>Zadania z kursu warte ponownego rozwiązania</h2>
@@ -91,7 +75,6 @@
   </section>
 </main>
 
-<footer><div class="wrap">Materiał pomocniczy do samodzielnej nauki — nie jest oficjalnym materiałem SKwP ani prowadzącej. Zadania są autorskie, wzorowane na zadaniach z kursu; kwoty sprawdzone obliczeniowo; numery kont według szkoleniowego wykazu kont SKwP. W razie rozbieżności rozstrzyga rozwiązanie z zajęć. Wyniki zapisują się tylko w Twojej przeglądarce.</div></footer>
 
 <script src="assets/common.js"></script>
 <script src="assets/test-data.js"></script>
@@ -99,15 +82,12 @@
 <script src="assets/tasks-data.js"></script>
 <script>
 {
-const {TOPICS,KEYS,store,when}=K1;
-const lt=store.get('test'),ld=store.get('drill');
-const doneTasks=TASKS.filter((t,i)=>{const r=store.get('task'+(i+1));return r&&r.s===r.n}).length;
-const last=(r,unit)=>r?`Ostatni wynik: <b>${r.s}/${r.n}</b> ${unit}${r.f&&r.f!=='all'?' · '+TOPICS[r.f].n:''} · ${when(r.ts)}`:'Jeszcze nie rozwiązywane';
+const {TOPICS,KEYS}=K1;
 const S=[
- {h:'test.html',n:QZ.length,t:'Test',d:'Pytania jednokrotnego wyboru z czterech tematów, z wyjaśnieniem pod każdą odpowiedzią.',l:last(lt,'')},
- {h:'dekretacja.html',n:DR.length,t:'Dekretacja',d:'Wpisujesz konto Wn i Ma — strona sprawdza i tłumaczy, dlaczego tak.',l:last(ld,'')},
- {h:'zadania.html',n:TASKS.length,t:'Zadania',d:'Zadania w formacie kontrolnej: sprawdzanie kluczowych wyników i pełne rozwiązanie z dekretacją.',l:`Rozwiązane bez błędu: <b>${doneTasks}/${TASKS.length}</b>`}];
-document.getElementById('sections').innerHTML=S.map(s=>`<a class="card sect" href="${s.h}"><div class="big">${s.n}</div><h3>${s.t}</h3><p class="muted">${s.d}</p><div class="last">${s.l}</div></a>`).join('');
+ {h:'test.html',n:QZ.length,t:'Test',d:'Pytania jednokrotnego wyboru z czterech tematów, z wyjaśnieniem pod każdą odpowiedzią.'},
+ {h:'dekretacja.html',n:DR.length,t:'Dekretacja',d:'Wpisujesz konto Wn i Ma — strona sprawdza i tłumaczy, dlaczego tak.'},
+ {h:'zadania.html',n:TASKS.length,t:'Zadania',d:'Zadania rachunkowe ze sprawdzaniem kluczowych wyników i pełnym rozwiązaniem z dekretacją.'}];
+document.getElementById('sections').innerHTML=S.map(s=>`<a class="card sect" href="${s.h}"><div class="big">${s.n}</div><h3>${s.t}</h3><p class="muted">${s.d}</p></a>`).join('');
 document.getElementById('topics').innerHTML=KEYS.map(k=>{const h=TOPICS[k].h;
  const zi=TASKS.map((t,i)=>t.t===k?i+1:0).filter(Boolean);
  return `<tr><td><span class="tag t-${k}">${TOPICS[k].n}</span></td><td class="n"><a href="test.html#${h}">${QZ.filter(q=>q.t===k).length}</a></td><td class="n"><a href="dekretacja.html#${h}">${DR.filter(q=>q.t===k).length}</a></td><td class="n">${zi.map(i=>`<a href="zadania.html#z${i}">${i}</a>`).join(', ')}</td></tr>`}).join('');

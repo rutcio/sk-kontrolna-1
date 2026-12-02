@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zadania — kontrolna nr 1</title>
+<title>Zadania — ćwiczenia z rachunkowości</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--accent-soft)"/><path d="M8 10h14M15 10v12" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Kontrolna nr 1<small>Rachunkowość · kurs SK</small></span></a>
+  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--accent-soft)"/><path d="M8 10h14M15 10v12" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Rachunkowość<small>ćwiczenia</small></span></a>
   <nav class="nav" aria-label="Strony"><a href="./">Start</a><a href="test.html">Test</a><a href="dekretacja.html">Dekretacja</a><a href="zadania.html" aria-current="page">Zadania</a></nav>
 </div></header>
 
 <main class="wrap">
   <div class="head">
-    <h1>Zadania w formacie kontrolnej</h1>
-    <p>Rozwiąż na papierze na kontach T, potem wpisz kluczowe wyniki — strona je sprawdzi. Pełne rozwiązanie z dekretacją jest pod przyciskiem. Liczby można wpisywać jako 1537, 1 537 albo 1537,00. Na próbną kontrolną weź dwa zadania i 60 minut.</p>
+    <h1>Zadania</h1>
+    <p>Rozwiąż na papierze na kontach T, potem wpisz kluczowe wyniki — strona je sprawdzi. Pełne rozwiązanie z dekretacją jest pod przyciskiem. Liczby można wpisywać jako 1537, 1 537 albo 1537,00.</p>
   </div>
   <div class="tasks">
     <nav class="tnav" id="tnav" aria-label="Lista zadań"></nav>
@@ -48,7 +48,7 @@ function show(){const i=cur(),t=TASKS[i];nav.innerHTML=navHtml(i);if(matchMedia(
   <div class="sol" id="sol" hidden>
    <div class="scroll"><table class="stack"><thead><tr><th>Op.</th><th>Treść</th><th class="n">Kwota</th><th>Wn</th><th>Ma</th></tr></thead><tbody>${t.s.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="acc${r[3].length>8?' wide':''}">${r[3]}</td><td class="acc${r[4].length>8?' wide':''}">${r[4]}</td></tr>`).join('')}</tbody></table></div>
    <div class="note">${t.n}</div>
-   <div class="small">Wyniki kontrolne: ${t.c.map(c=>c[0].replace(/, (zł|%)$/,'')+' — '+fmt(c[1])).join('; ')}.</div>
+   <div class="small">Prawidłowe wyniki: ${t.c.map(c=>c[0].replace(/, (zł|%)$/,'')+' — '+fmt(c[1])).join('; ')}.</div>
   </div>
   <div class="pager">${i>0?`<a class="btn ghost" href="#z${i}">← Zadanie ${i}</a>`:'<span></span>'}${i<TASKS.length-1?`<a class="btn ghost" href="#z${i+2}">Zadanie ${i+2} →</a>`:''}</div>
  </article>`;

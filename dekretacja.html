@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dekretacja — kontrolna nr 1</title>
+<title>Dekretacja — ćwiczenia z rachunkowości</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--accent-soft)"/><path d="M8 10h14M15 10v12" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Kontrolna nr 1<small>Rachunkowość · kurs SK</small></span></a>
+  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--accent-soft)"/><path d="M8 10h14M15 10v12" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Rachunkowość<small>ćwiczenia</small></span></a>
   <nav class="nav" aria-label="Strony"><a href="./">Start</a><a href="test.html">Test</a><a href="dekretacja.html" aria-current="page">Dekretacja</a><a href="zadania.html">Zadania</a></nav>
 </div></header>
 
@@ -58,7 +58,7 @@ document.getElementById('check').addEventListener('click',()=>{const v=vis();con
  v.forEach(i=>{done[i]=true;const t=DR[i].t;by[t]=by[t]||{s:0,n:0};by[t].n++;if(okW(i)&&okM(i)){s++;by[t].s++}});
  render();const p=Math.round(s/v.length*100);
  result.hidden=false;result.innerHTML=`<div><div class="small">Wynik${filter==='all'?'':' · '+TOPICS[filter].n}</div><div class="total">${s} / ${v.length} <span class="muted" style="font-size:18px;font-weight:600">${p}%</span></div></div>${filter==='all'?meters(by):''}`;
- if(v.some(i=>val[i]?.w||val[i]?.m))store.set('drill',{s,n:v.length,f:filter,ts:Date.now()});result.scrollIntoView({behavior:'smooth',block:'start'})});
+ result.scrollIntoView({behavior:'smooth',block:'start'})});
 document.getElementById('show').addEventListener('click',e=>{showAll=!showAll;e.currentTarget.querySelector('.long').textContent=showAll?'Ukryj odpowiedzi':'Pokaż odpowiedzi';render()});
 document.getElementById('reset').addEventListener('click',()=>{vis().forEach(i=>{delete val[i];delete done[i]});result.hidden=true;render();window.scrollTo({top:0,behavior:'smooth'})});
 const mix=document.getElementById('mix');
