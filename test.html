@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test — kontrolna nr 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--accent-soft)"/><path d="M8 10h14M15 10v12" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Kontrolna nr 1<small>Rachunkowość · kurs SK</small></span></a>
+  <nav class="nav" aria-label="Strony"><a href="./">Start</a><a href="test.html" aria-current="page">Test</a><a href="dekretacja.html">Dekretacja</a><a href="zadania.html">Zadania</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <h1>Test</h1>
+    <p>Pytania jednokrotnego wyboru. Zaznacz odpowiedzi i kliknij „Sprawdź” — pod każdym pytaniem pojawi się wyjaśnienie. Kolejność odpowiedzi jest losowana przy każdym otwarciu strony.</p>
+  </div>
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <div class="row"><button type="button" class="chip" id="mix" aria-pressed="false">Losowa kolejność pytań</button></div>
+  </div>
+  <div class="card result" id="result" hidden></div>
+  <div class="list" id="list" style="margin-top:14px"></div>
+</main>
+
+<div class="bar"><div class="wrap">
+  <span class="info" id="info"></span>
+  <button type="button" class="btn ghost" id="reset">Wyczyść</button>
+  <button type="button" class="btn" id="check">Sprawdź</button>
+</div></div>
+
+<script src="assets/common.js"></script>
+<script src="assets/test-data.js"></script>
+<script>
+{
+const {TOPICS,KEYS,store,tag,shuffle,topicFromHash,chips,meters}=K1;
+let filter=topicFromHash(),order=QZ.map((_,i)=>i);
+const ans={},done={};
+const optOrder=QZ.map(q=>shuffle(q.o.map((_,j)=>j)));
+const list=document.getElementById('list'),info=document.getElementById('info'),result=document.getElementById('result');
+const vis=()=>order.filter(i=>filter==='all'||QZ[i].t===filter);
+function card(qi,n){const q=QZ[qi],d=done[qi],a=ans[qi];
+ const opts=optOrder[qi].map((j,p)=>{let c='opt';if(a===j)c+=' sel';if(d){if(j===q.a)c+=' right';else if(a===j)c+=' wrong'}
+  return `<label class="${c}"><input type="radio" name="q${qi}" value="${j}" ${a===j?'checked':''}><span>${'abc'[p]}) ${q.o[j]}</span></label>`}).join('');
+ const ok=a===q.a,cl=d?(ok?' ok':' bad'):'';
+ const fb=d?`<div class="fb">${ok?'<b class="okt">Dobrze.</b>':(a===undefined?'<b class="badt">Brak odpowiedzi.</b>':'<b class="badt">Niestety nie.</b>')} Poprawna: <b>${'abc'[optOrder[qi].indexOf(q.a)]})</b>. ${q.e}</div>`:'';
+ return `<article class="card q${cl}" id="q${qi}" data-q="${qi}"><div class="meta"><span>Pytanie ${n}</span>${tag(q.t)}</div><div class="txt">${q.q}</div><div class="opts">${opts}</div>${fb}</article>`}
+function render(){const v=vis();list.innerHTML=v.map((qi,n)=>card(qi,n+1)).join('');upd()}
+function upd(){const v=vis();info.textContent=`Odpowiedzi: ${v.filter(i=>ans[i]!==undefined).length} z ${v.length}`}
+list.addEventListener('change',e=>{const inp=e.target;if(inp.type!=='radio')return;const qi=+inp.name.slice(1);ans[qi]=+inp.value;delete done[qi];
+ const el=document.getElementById('q'+qi);const n=el.querySelector('.meta span').textContent.replace('Pytanie ','');el.outerHTML=card(qi,n);upd()});
+document.getElementById('check').addEventListener('click',()=>{const v=vis();const by={};let s=0;
+ v.forEach(i=>{done[i]=true;const q=QZ[i];by[q.t]=by[q.t]||{s:0,n:0};by[q.t].n++;if(ans[i]===q.a){s++;by[q.t].s++}});
+ render();const p=Math.round(s/v.length*100);
+ result.hidden=false;result.innerHTML=`<div class="row" style="justify-content:space-between"><div><div class="small">Wynik${filter==='all'?'':' · '+TOPICS[filter].n}</div><div class="total">${s} / ${v.length} <span class="muted" style="font-size:18px;font-weight:600">${p}%</span></div></div><a class="btn ghost" href="#list" id="firstbad">Do pierwszego błędu</a></div>${filter==='all'?meters(by):''}`;
+ const fbad=v.find(i=>ans[i]!==QZ[i].a);const fb=document.getElementById('firstbad');if(fbad===undefined)fb.remove();else fb.onclick=e=>{e.preventDefault();document.getElementById('q'+fbad).scrollIntoView({behavior:'smooth',block:'center'})};
+ if(v.some(i=>ans[i]!==undefined))store.set('test',{s,n:v.length,f:filter,ts:Date.now()});result.scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('reset').addEventListener('click',()=>{vis().forEach(i=>{delete ans[i];delete done[i]});result.hidden=true;render();window.scrollTo({top:0,behavior:'smooth'})});
+const mix=document.getElementById('mix');
+mix.addEventListener('click',()=>{const on=mix.getAttribute('aria-pressed')!=='true';mix.setAttribute('aria-pressed',on);order=on?shuffle(QZ.map((_,i)=>i)):QZ.map((_,i)=>i);render()});
+chips(document.getElementById('chips'),QZ,filter,t=>{filter=t;result.hidden=true;render()});
+window.addEventListener('hashchange',()=>{filter=topicFromHash();chips(document.getElementById('chips'),QZ,filter,t=>{filter=t;result.hidden=true;render()});result.hidden=true;render()});
+render();
+}
+</script>
+</body>
+</html>

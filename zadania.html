@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zadania — kontrolna nr 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--accent-soft)"/><path d="M8 10h14M15 10v12" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Kontrolna nr 1<small>Rachunkowość · kurs SK</small></span></a>
+  <nav class="nav" aria-label="Strony"><a href="./">Start</a><a href="test.html">Test</a><a href="dekretacja.html">Dekretacja</a><a href="zadania.html" aria-current="page">Zadania</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <h1>Zadania w formacie kontrolnej</h1>
+    <p>Rozwiąż na papierze na kontach T, potem wpisz kluczowe wyniki — strona je sprawdzi. Pełne rozwiązanie z dekretacją jest pod przyciskiem. Liczby można wpisywać jako 1537, 1 537 albo 1537,00. Na próbną kontrolną weź dwa zadania i 60 minut.</p>
+  </div>
+  <div class="tasks">
+    <nav class="tnav" id="tnav" aria-label="Lista zadań"></nav>
+    <div id="task"></div>
+  </div>
+</main>
+
+<script src="assets/common.js"></script>
+<script src="assets/tasks-data.js"></script>
+<script>
+{
+const {store,tag,num,fmt}=K1;
+const nav=document.getElementById('tnav'),box=document.getElementById('task');
+const cur=()=>{const m=location.hash.match(/^#z(\d+)$/);const i=m?+m[1]-1:0;return i>=0&&i<TASKS.length?i:0};
+const inputs={};
+function navHtml(c){return TASKS.map((t,i)=>{const r=store.get('task'+(i+1));const st=r?(r.s===r.n?'<span class="done">✓ '+r.s+'/'+r.n+'</span>':r.s+'/'+r.n):'';
+ return `<a href="#z${i+1}" aria-current="${i===c}"><b>${i+1}. ${t.title}</b><span class="tline">${tag(t.t)}<span>${t.time}</span>${st}</span></a>`}).join('')}
+function show(){const i=cur(),t=TASKS[i];nav.innerHTML=navHtml(i);if(matchMedia('(max-width:900px)').matches){const a=nav.querySelector('[aria-current=true]');if(a)nav.scrollLeft=a.offsetLeft-nav.offsetLeft-16}const v=inputs[i]||{};
+ box.innerHTML=`<article class="card task">
+  <div class="row" style="justify-content:space-between">${tag(t.t)}<span class="small">${t.time}</span></div>
+  <h2>Zadanie ${i+1}. ${t.title}</h2>
+  <p>${t.a}</p>
+  <ol>${t.o.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <div class="pol"><b>Polecenia:</b> ${t.p}</div>
+  <h3>Twoje wyniki</h3>
+  <div class="checks">${t.c.map((c,k)=>`<label for="c${k}">${c[0]}<input type="text" inputmode="decimal" id="c${k}" data-k="${k}" value="${v[k]||''}" autocomplete="off"></label>`).join('')}</div>
+  <div class="row"><button type="button" class="btn" id="ck">Sprawdź wyniki</button><button type="button" class="btn ghost" id="sl" aria-expanded="false">Pokaż rozwiązanie</button><span class="res" id="res"></span></div>
+  <div class="sol" id="sol" hidden>
+   <div class="scroll"><table class="stack"><thead><tr><th>Op.</th><th>Treść</th><th class="n">Kwota</th><th>Wn</th><th>Ma</th></tr></thead><tbody>${t.s.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="acc${r[3].length>8?' wide':''}">${r[3]}</td><td class="acc${r[4].length>8?' wide':''}">${r[4]}</td></tr>`).join('')}</tbody></table></div>
+   <div class="note">${t.n}</div>
+   <div class="small">Wyniki kontrolne: ${t.c.map(c=>c[0].replace(/, (zł|%)$/,'')+' — '+fmt(c[1])).join('; ')}.</div>
+  </div>
+  <div class="pager">${i>0?`<a class="btn ghost" href="#z${i}">← Zadanie ${i}</a>`:'<span></span>'}${i<TASKS.length-1?`<a class="btn ghost" href="#z${i+2}">Zadanie ${i+2} →</a>`:''}</div>
+ </article>`;
+ box.querySelector('.checks').addEventListener('input',e=>{const k=e.target.dataset.k;if(k===undefined)return;inputs[i]=inputs[i]||{};inputs[i][k]=e.target.value.replace(/[<>"]/g,'');e.target.className=''});
+ document.getElementById('ck').addEventListener('click',()=>{let s=0;t.c.forEach((c,k)=>{const el=document.getElementById('c'+k),x=num(el.value);const ok=x!==null&&!isNaN(x)&&Math.abs(x-c[1])<0.011;el.className=ok?'ok':'bad';if(ok)s++});
+  const r=document.getElementById('res');r.textContent=`${s} / ${t.c.length} poprawnie`;r.className='res '+(s===t.c.length?'ok':'bad');store.set('task'+(i+1),{s,n:t.c.length,ts:Date.now()});nav.innerHTML=navHtml(i)});
+ document.getElementById('sl').addEventListener('click',e=>{const s=document.getElementById('sol');s.hidden=!s.hidden;e.target.textContent=s.hidden?'Pokaż rozwiązanie':'Ukryj rozwiązanie';e.target.setAttribute('aria-expanded',!s.hidden)});
+}
+window.addEventListener('hashchange',()=>{show();window.scrollTo({top:0,behavior:'smooth'})});
+show();
+}
+</script>
+</body>
+</html>
