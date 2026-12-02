@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontrolna nr 1 — przygotowanie</title>
+<meta name="description" content="Test, ćwiczenie dekretacji i zadania z rozwiązaniami: aktywa pieniężne, rozrachunki, obrót materiałowy i towarowy, środki trwałe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: rzeczowy, jak rozkład jazdy — co, kiedy, ile minut.
+IDEA: tablica odjazdów do 6.12, godz. 9:00; pod nią zeszyt ćwiczeń.
+PICTURE: plan dni z wielkimi datami + stoper próbnej kontrolnej (60:00).
+COLOUR and TYPE: biel, czerń, czerwień sygnałowa #e4002b, jedna szarość; Archivo szerokie 800 + Archivo.
+LAYOUT: twarda lewa krawędź, wielkie daty w szerokiej lewej kolumnie, gruba linia u góry.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);
+--line:light-dark(#d9d9d9,#2e2e2e);--soft:light-dark(#f3f3f3,#191919);--red:light-dark(#e4002b,#ff4d6a);
+--ok:light-dark(#0b6b3a,#58c98b);--okbg:light-dark(#e8f5ee,#12261b);--badbg:light-dark(#fde8ec,#2d1218);
+--disp:'Archivo',Arial,sans-serif;--body:'Archivo',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+h1,h2,h3{font-family:var(--disp);font-stretch:112%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+p{margin:0;max-width:70ch}
+.lead{color:var(--grey);font-size:17px;margin-top:10px}
+.red{color:var(--red)}
+.tnum{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+nav.links{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+nav.links a:hover{border-color:var(--ink)}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:28px;align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.plan{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.plan li{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.plan .d{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.plan .d small{display:block;font-size:13px;font-weight:600;color:var(--grey);font-stretch:100%;margin-top:4px}
+.plan .what b{display:block}
+.plan .what span{color:var(--grey);font-size:15px}
+.plan li.day0 .d{color:var(--red)}
+.clock{border:3px solid var(--ink);padding:18px;display:grid;gap:12px}
+.clock .t{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:clamp(56px,9vw,96px);line-height:1;font-variant-numeric:tabular-nums}
+.clock.run .t{color:var(--red)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:15px}
+.facts div{background:var(--soft);padding:8px 10px}
+.facts b{display:block;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px/1 var(--body);min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.g{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sec{border-top:3px solid var(--ink);display:grid;gap:18px}
+.sec > p{color:var(--grey)}
+.cheat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:820px){.cheat{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);padding:16px;display:grid;gap:10px;align-content:start}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--grey);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.acc{white-space:nowrap;font-weight:600}
+.q{border-left:3px solid var(--line);padding:6px 0 6px 14px;display:grid;gap:6px}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--red)}
+.q label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;cursor:pointer;padding:3px 0}
+.q input{width:18px;height:18px;margin-top:3px;accent-color:var(--ink)}
+.fb{display:none;font-size:15px}.fb.show{display:block}
+.topic{font-size:15px;color:var(--grey);font-weight:600;margin-top:10px}
+.score{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:22px}
+.drill{display:grid;gap:6px;max-width:920px}
+.dr{display:grid;grid-template-columns:2rem minmax(0,1fr) 6.5rem 6.5rem;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.dr .no{color:var(--grey);font-variant-numeric:tabular-nums}
+.dr .ans{grid-column:2/-1;font-size:14px;display:none;color:var(--grey)}.dr .ans b{color:var(--ink)}.dr .ans.show{display:block}
+@media(max-width:600px){.dr{grid-template-columns:2rem minmax(0,1fr) minmax(0,1fr)}.dr .txt{grid-column:2/-1}.dr .ans{grid-column:1/-1}}
+input[type=text]{font:16px var(--body);width:100%;min-height:40px;padding:6px 8px;border:1px solid var(--grey);background:var(--bg);color:var(--ink)}
+input.ok{border-color:var(--ok);background:var(--okbg)}input.bad{border-color:var(--red);background:var(--badbg)}
+.task{border:1px solid var(--line);padding:clamp(14px,2.5vw,24px);display:grid;gap:14px}
+.task .head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.task .tag{color:var(--grey);font-size:14px}
+.task ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.checks label{display:grid;gap:4px;font-size:14px}
+.res{font-weight:600}.res.ok{color:var(--ok)}.res.bad{color:var(--red)}
+.sol{display:none;gap:12px}.sol.show{display:grid}
+.note{background:var(--soft);padding:12px 14px;font-size:15px;display:grid;gap:6px}
+details{border:1px solid var(--line);padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+.small{font-size:13px;color:var(--grey)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--grey)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"></div>
+<div class="band" style="padding-bottom:20px">
+  <h1>Praca kontrolna nr 1 — <span class="red">6.12, 9:00</span></h1>
+  <p class="lead">Rachunkowość, kurs dla samodzielnych księgowych 2026/2027. 2 zadania, 60 minut. Zakres: aktywa pieniężne, rozrachunki, obrót towarowy i materiałowy, środki trwałe. Poniżej: plan powtórki, ściąga, test, ćwiczenie dekretacji i 6 zadań w formacie kontrolnej z automatycznym sprawdzaniem wyników.</p>
+  <div class="hero">
+    <div><div class="small" style="margin-bottom:8px">Propozycja planu powtórki</div><ol class="plan" id="plan"></ol></div>
+    <div class="clock" id="clock">
+      <div><b>Próbna kontrolna</b><div class="small">Dwa zadania z sekcji „Zadania”, na papierze, dokładnie 60 minut.</div></div>
+      <div class="t" id="tm" aria-live="polite">60:00</div>
+      <div class="btns"><button type="button" id="tStart">Start</button><button type="button" class="g" id="tReset">Od nowa</button></div>
+      <div class="facts">
+        <div>Wariant A<b>Zad. 2 + Zad. 3</b></div>
+        <div>Wariant B<b>Zad. 1 + Zad. 6</b></div>
+        <div>Wariant C<b>Zad. 5 + Zad. 4</b></div>
+        <div>Zabierz<b>kalkulator, długopis</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+<nav class="links" aria-label="Sekcje"><a href="#sciaga">Ściąga</a><a href="#test">Test</a><a href="#drill">Dekretacja</a><a href="#zadania">Zadania 1–6</a><a href="#excel">Zadania z kursu</a><a href="#rady">Na kontrolnej</a></nav>
+
+<section class="band sec" id="sciaga">
+  <h2>Ściąga — cztery tematy</h2>
+  <p>Numery kont jak w rozwiązaniach z zajęć i w przykładowym zestawie egzaminacyjnym (szkoleniowy wykaz kont SKwP).</p>
+  <div class="cheat">
+    <div class="card"><h3>Aktywa pieniężne</h3>
+      <ul>
+        <li>Lokata &lt; 3 m-cy, środki w drodze → <b>inne środki pieniężne</b>; &gt; 3 m-cy → inne aktywa pieniężne.</li>
+        <li>KW do banku: Wn 139 / Ma 100-1 → WB: Wn 130-1 / Ma 139. Pobranie: WB Wn 139 / Ma 130-1 → KP Wn 100-1 / Ma 139.</li>
+        <li>Kursy: kupujemy walutę — <b>sprzedaży</b> banku; sprzedajemy — <b>kupna</b>; należności, zobowiązania, koszty — <b>średni NBP z dnia poprzedzającego</b>; własne środki (rachunek↔kasa, zwrot zaliczki) — <b>historyczny</b>.</li>
+        <li>Rozchód waluty: FIFO / LIFO / średnia ważona. Różnice: dodatnie <b>750-5</b>, ujemne <b>751-4</b>.</li>
+        <li>31.12: wycena po średnim NBP z 31.12 — różnice <i>niezrealizowane</i> (metoda podatkowa: nie są przychodem/KUP).</li>
+        <li>Niedobór w kasie: Wn 249-2 / Ma 100-1 → zawiniony Wn 234-2, niezawiniony Wn 761-3. Nadwyżka: Wn 100-1 / Ma 249-3 → Wn 249-3 / Ma 760-4.</li>
+      </ul></div>
+    <div class="card"><h3>Rozrachunki</h3>
+      <ul>
+        <li>Odpis aktualizujący należność: <b>Wn 761-2 / Ma 280</b>; od naliczonych odsetek: Wn 751-3 / Ma 280.</li>
+        <li>Nieściągalna/umorzona z odpisem: Wn 280 / Ma 200-1. Bez odpisu (przedawniona): Wn 761-3 / Ma 200-1 (odsetki — 751-5).</li>
+        <li>Rozwiązanie odpisu: Wn 280 / Ma 760-3 (lub 750-4 dla odsetek).</li>
+        <li>Odsetki należne: Wn 200-1 / Ma 750-2; od zobowiązań: Wn 751-1 / Ma 202-1.</li>
+        <li>Zagraniczne: faktura — średni NBP z dnia przed wystawieniem (lub przed dostawą, gdy faktura później); zapłata na/z walutowy — średni NBP; z rachunku PLN — sprzedaży; na rachunek PLN — kupna.</li>
+        <li>Przedawnienie: 6 lat, działalność — 3 lata. Bilans: należność − odpis.</li>
+        <li>Zaliczki: otrzymane 204-1 (VAT: Wn 204-1 / Ma 221-1); przekazane 203-1.</li>
+      </ul></div>
+    <div class="card"><h3>Obrót materiałowy i towarowy</h3>
+      <ul>
+        <li><b>Cena nabycia</b> = cena zakupu + transport, załadunek, cło… Koszty zakupu nieistotne → w koszty okresu (402) albo RMK 641 i rozliczane proporcjonalnie.</li>
+        <li>FA: Wn 300-3 / 300-4 (netto), Wn 221-2 / Ma 202-1. PZ: Wn 310 / 330 / Ma 300. RW: Wn 401 / Ma 310. WZ: Wn 731 / Ma 330.</li>
+        <li><b>300 Sk Wn</b> = materiały/towary w drodze (w bilansie w zapasach); <b>Sk Ma</b> = dostawy niefakturowane.</li>
+        <li>Odchylenie = rzeczywista − ewidencyjna: &gt;0 niekorzystne <b>Wn 340/350</b>; &lt;0 korzystne Ma.</li>
+        <li><b>Wskaźnik</b> = (Sp odchyleń + odchylenia z zakupu) ÷ (Sp zapasu + przychód w c. ewid.) × 100%. Na rozchód: rozchód w c. ewid. × wskaźnik. Niekorzystne: Wn 401/731 / Ma 340/350; korzystne odwrotnie.</li>
+        <li>Niedobór: Wn 249-2 / Ma 310/330 (c. ewid.) → ubytek naturalny Wn 401 (materiały) / 731 (towary); ponad normę 761-3; zawiniony 234-2. + odchylenia na niedobór.</li>
+        <li>Nadwyżka: Wn 310/330 / Ma 249-3 → Wn 249-3 / Ma 760-4.</li>
+        <li>Cena sprzedaży netto &lt; cena nabycia: Wn 761-2 / Ma 370 (rozwiązanie: Wn 370 / Ma 760-3).</li>
+        <li>Bilans: Sk 310/330 ± Sk 340/350 + Sk Wn 300 − odpis 370.</li>
+      </ul></div>
+    <div class="card"><h3>Środki trwałe</h3>
+      <ul>
+        <li>ŚT: kontrola, &gt; 1 rok, kompletny i zdatny do użytku, na potrzeby jednostki. KŚT: 10 grup (0 grunty … 7 transport, 8 inne, 9 inwentarz żywy).</li>
+        <li><b>Wartość początkowa</b> = cena nabycia + transport, montaż, uruchomienie, notariusz, PCC, VAT nieodliczalny, odsetki i różnice kursowe od kredytu — <b>do dnia przekazania</b>. Nie: OC/AC, paliwo, szkolenia, naprawy i odsetki po przyjęciu.</li>
+        <li>FA: Wn 300-2 netto, Wn 221-2 / Ma 240-1. OT: Wn 010-x / Ma 300-2. Wymaga montażu → 080 → OT Wn 010 / Ma 080.</li>
+        <li>Amortyzacja: Wn 400 / Ma 070-x. Podatkowo od 1. dnia miesiąca po wprowadzeniu do ewidencji; koniec — miesiąc zrównania albo zbycia.</li>
+        <li>Liniowa: WP × stawka ÷ 12. Degresywna: (WP − umorzenie) × stawka × ≤ 2,0; przejście na liniową, gdy degresywna &lt; liniowa; nie dla budynków i samochodów osobowych. Stawki: budynki 2,5%, maszyny 14%, komputery 30%, samochody 20%.</li>
+        <li>Sprzedaż: Wn 240-2 brutto / Ma 760-1 netto, Ma 221-1. LT: Wn 070 umorzenie, <b>Wn 761-1 wartość netto</b> / Ma 010 WP.</li>
+        <li>Ulepszenie &gt; 10 000 zł w roku → 080 → 010 (zwiększa WP). Remont → 402 lub RMK 641-1.</li>
+        <li>Niskocenne ≤ 10 000 zł: od razu 401 / ŚT z jednorazową amortyzacją / ŚT z planową — wg polityki.</li>
+        <li>Trwała utrata wartości: Wn 761-2 / Ma 040. Darowizna ŚT: Wn 010 / Ma 840-2. WNiP: 020/075; podatkowo licencje na programy ≥ 24 m-ce, prace rozwojowe ≥ 12, inne ≥ 60.</li>
+        <li>Leasing operacyjny: raty w koszty (402), przedmiot pozabilansowo (099). Finansowy: ŚT u korzystającego.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="band sec" id="test">
+  <h2>Test — 38 pytań</h2>
+  <p>Zaznacz odpowiedzi i kliknij „Sprawdź test”. Pod każdym pytaniem pojawi się wyjaśnienie.</p>
+  <div class="btns" style="align-items:center"><button type="button" id="qCheck">Sprawdź test</button><button type="button" class="g" id="qReset">Wyczyść</button><span class="score" id="qScore"></span></div>
+  <div id="quiz" style="display:grid;gap:14px"></div>
+</section>
+
+<section class="band sec" id="drill">
+  <h2>Dekretacja — 28 operacji</h2>
+  <p>Wpisz konto Wn i Ma (np. 300-3 i 202-1). W operacjach z VAT chodzi tylko o kwotę netto. Gdzie to dopuszczalne, przyjmowane są też konta syntetyczne (np. 070 zamiast 070-3). Pod błędną odpowiedzią pojawi się poprawna dekretacja z wyjaśnieniem.</p>
+  <div class="btns" style="align-items:center"><button type="button" id="dCheck">Sprawdź</button><button type="button" class="g" id="dShow">Pokaż odpowiedzi</button><span class="score" id="dScore"></span></div>
+  <div class="drill" id="dList"></div>
+</section>
+
+<section class="band sec" id="zadania">
+  <h2>Zadania 1–6 w formacie kontrolnej</h2>
+  <p>Rozwiąż na papierze na kontach T, potem wpisz kluczowe wyniki — strona je sprawdzi. Pełne rozwiązanie z dekretacją jest pod przyciskiem. Liczby można wpisywać jako 1537, 1 537 albo 1537,00.</p>
+  <div id="tasks" style="display:grid;gap:22px"></div>
+</section>
+
+<section class="band sec" id="excel">
+  <h2>Zadania z kursu warte ponownego rozwiązania</h2>
+  <p>Treści — w zbiorze A. Cicha, K. Zasiewska „Zbiór zadań z rachunkowości dla samodzielnych księgowych”; rozwiązania prowadzącej — w plikach Excel na platformie szkoleniowej (paczki materiałów z 24.10 i 1.12).</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Zadania</th><th>Temat</th><th>Plik z rozwiązaniem</th></tr></thead>
+    <tbody>
+      <tr><td>1.1.3, 1.1.4, 1.1.8, 1.1.9</td><td>niedobór/nadwyżka w kasie, kasa walutowa FIFO, zaliczka w walucie</td><td>zad.1.1.1-1.1.9_rozwiązania.xlsx</td></tr>
+      <tr><td>1.2.10</td><td>odpisy aktualizujące, należności dochodzone sądownie (250)</td><td>1.2.10_…_1.2.20.xlsx</td></tr>
+      <tr><td>1.2.11–1.2.14</td><td>rozrachunki zagraniczne, różnice kursowe, wycena 31.12</td><td>1.2.10_…_1.2.20.xlsx</td></tr>
+      <tr><td>1.2.19, 1.2.20</td><td>ZFŚS, pożyczki z funduszu</td><td>1.2.10_…_1.2.20.xlsx</td></tr>
+      <tr><td>1.3.1–1.3.3</td><td>towary: ceny zakupu, koszty zakupu (402 / 641-2 / w cenie), ceny ewidencyjne</td><td>1.3.1-1.3.3.xlsx</td></tr>
+      <tr><td>1.3.4, 1.3.5</td><td>materiały: warianty kosztów zakupu, FIFO/LIFO/średnia</td><td>1.3.4-1.3.10.xlsx</td></tr>
+      <tr><td>1.3.6–1.3.10</td><td>średnia ważona, niedobory, odpis 370, import towarów, inwentaryzacja materiałów</td><td>1.3.4-1.3.10.xlsx</td></tr>
+      <tr><td>1.4.1–1.4.5</td><td>niskocenne, import ŚT, plany amortyzacji, tabela amortyzacyjna, sprzedaż ŚT</td><td>1.4.xlsx</td></tr>
+      <tr><td>1.4.6–1.4.11</td><td>WNiP, prace rozwojowe, budowa z kosztami pośrednimi, leasing operacyjny i finansowy</td><td>1.4.xlsx</td></tr>
+    </tbody></table></div>
+  </table></div>
+</section>
+
+<section class="band sec" id="rady">
+  <h2>Na samej kontrolnej</h2>
+  <div class="cheat">
+    <div class="card"><ul>
+      <li>Najpierw otwórz wszystkie konta z saldem początkowym (<b>Sp</b>), potem numeruj operacje tak samo w zestawieniu i na kontach T.</li>
+      <li>Pisz wzór przed liczbą: „wskaźnik = (800 + 4 500) ÷ (40 000 + 60 000) = 5,3%” — tok rozwiązania widać wtedy nawet przy błędzie rachunkowym.</li>
+      <li>Sprawdzaj ilości: kg/szt. w magazynie × cena ewidencyjna = saldo 310/330.</li>
+      <li>Na koniec zamknij konta (Sk) i odpowiedz na wszystkie polecenia — o interpretacji sald łatwo zapomnieć.</li>
+    </ul></div>
+    <div class="card"><ul>
+      <li>Dwa zadania na 60 minut — orientacyjnie po 25 minut i 10 minut na sprawdzenie.</li>
+      <li>Nie pamiętasz dokładnie konta — pisz numer i nazwę („249-2 Rozliczenie niedoborów”).</li>
+      <li>VAT przy zakupie ŚT i zapasów — osobna linia 221-2; przy sprzedaży ŚT — 221-1.</li>
+      <li>Ostatni wieczór: nie nowe zadania, tylko własne błędy z testu i dekretacji.</li>
+    </ul></div>
+  </div>
+  <p class="small">Materiał pomocniczy do samodzielnej nauki — nie jest oficjalnym materiałem SKwP ani prowadzącej. Zadania 1–6 są autorskie, wzorowane na zadaniach z kursu; kwoty sprawdzone obliczeniowo. W razie rozbieżności rozstrzyga rozwiązanie z zajęć.</p>
+</section>
+
+<script>
+{
+const PLAN=[
+ ["2.12","śr","Aktywa pieniężne + rozrachunki","Ściąga (2 karty), test: pytania 1–15, ćwiczenie dekretacji."],
+ ["3.12","czw","Obrót materiałowy i towarowy","Test: pytania 16–26, zadania 1 i 2; z kursu: 1.3.3 i 1.3.4."],
+ ["4.12","pt","Środki trwałe","Test: pytania 27–38, zadania 3 i 4; z kursu: 1.4.4–1.4.5."],
+ ["5.12","sob","Zajęcia + próbna","Rano zajęcia z rachunkowości. Wieczorem zadania 5 i 6 albo próbna kontrolna (60 min)."],
+ ["6.12","nd","Kontrolna, 9:00","Rano 10 minut ściągi. Kalkulator, długopis."]];
+document.getElementById('plan').innerHTML=PLAN.map((p,i)=>`<li class="${i===PLAN.length-1?'day0':''}"><div class="d">${p[0]}<small>${p[1]}</small></div><div class="what"><b>${p[2]}</b><span>${p[3]}</span></div></li>`).join('');
+
+const QZ=[
+ ["Aktywa pieniężne","Lokata terminowa założona na 2 miesiące jest w bilansie wykazywana jako:",["inne środki pieniężne","inne aktywa pieniężne","długoterminowe aktywa finansowe"],0,"Termin do 3 miesięcy → ekwiwalent środków pieniężnych, czyli „inne środki pieniężne”."],
+ ["Aktywa pieniężne","Pobrano gotówkę z rachunku bieżącego do kasy, wyciągu bankowego jeszcze nie otrzymano. Dekretacja KP:",["Wn 100-1 / Ma 130-1","Wn 100-1 / Ma 139","Wn 139 / Ma 100-1"],1,"Bez WB pieniądze są „w drodze”: KP Wn 100-1 / Ma 139; po otrzymaniu WB: Wn 139 / Ma 130-1. Każdy dokument księguje tylko swoją stronę."],
+ ["Aktywa pieniężne","Przyjęcie do kasy walutowej środków pobranych z własnego rachunku walutowego wycenia się po kursie:",["średnim NBP z dnia poprzedzającego","historycznym","kupna banku"],1,"Przemieszczenie własnych środków — kurs historyczny, różnica kursowa nie powstaje."],
+ ["Aktywa pieniężne","Ujemne różnice kursowe z wyceny bilansowej środków na rachunku walutowym (metoda podatkowa) to:",["koszty finansowe i koszty uzyskania przychodu","koszty finansowe, ale nie KUP","pozostałe koszty operacyjne"],1,"Wycena na 31.12 daje różnice niezrealizowane: w księgach 751-4, podatkowo nie są kosztem."],
+ ["Aktywa pieniężne","Niezawiniony niedobór gotówki w kasie obciąża:",["pozostałe koszty operacyjne (761-3)","osobę materialnie odpowiedzialną (234-2)","koszty finansowe"],0,"Niezawiniony → 761-3; zawiniony → 234-2. Koszty finansowe to m.in. odsetki i różnice kursowe."],
+ ["Aktywa pieniężne","Ujemne saldo rachunku bieżącego (kredyt w rachunku) w bilansie wykazuje się:",["w aktywach ze znakiem minus","w pasywach jako zobowiązania krótkoterminowe – kredyty i pożyczki","po skompensowaniu z innymi rachunkami"],1,"Pasywa B.III.3 a) — kredyty i pożyczki; kompensata z innymi rachunkami jest niedopuszczalna."],
+ ["Aktywa pieniężne","Zakup walut w banku za złote (do kasy walutowej) wycenia się po kursie:",["kupna banku","sprzedaży banku","średnim NBP z dnia transakcji"],1,"Bank sprzedaje nam walutę — stosujemy jego kurs sprzedaży."],
+ ["Rozrachunki","Należność z tytułu dostaw z terminem zapłaty 18 miesięcy wykazuje się w bilansie jako:",["należności długoterminowe","należności krótkoterminowe z tytułu dostaw i usług – powyżej 12 miesięcy","inwestycje długoterminowe"],1,"Należności z tytułu dostaw i usług są zawsze krótkoterminowe, z podziałem na okres spłaty do i powyżej 12 miesięcy."],
+ ["Rozrachunki","Odpis aktualizujący należność główną od dłużnika postawionego w stan upadłości:",["Wn 761-2 / Ma 280","Wn 751-3 / Ma 280","Wn 280 / Ma 200-1"],0,"Należność z tytułu dostaw → PKO 761-2. Wn 280 / Ma 200-1 to dopiero spisanie należności nieściągalnej."],
+ ["Rozrachunki","Odpis aktualizujący naliczone odsetki od przeterminowanej należności obciąża:",["pozostałe koszty operacyjne","koszty finansowe (751-3)","nie tworzy się takiego odpisu"],1,"Odsetki to część finansowa → 751-3."],
+ ["Rozrachunki","Roszczenia związane z prowadzeniem działalności gospodarczej przedawniają się (Kc) po:",["2 latach","3 latach","6 latach"],1,"Ogólny termin to 6 lat, dla roszczeń związanych z działalnością gospodarczą — 3 lata."],
+ ["Rozrachunki","Spisanie przedawnionej należności, na którą nie utworzono odpisu (wartość nominalna):",["Wn 761-3 / Ma 200-1","Wn 280 / Ma 200-1","Wn 751-4 / Ma 200-1"],0,"Bez odpisu — bezpośrednio w PKO 761-3; podatkowo nie jest to koszt."],
+ ["Rozrachunki","Faktura sprzedaży w EUR wystawiona w dniu dostawy — przeliczenie należności po kursie:",["średnim NBP z dnia wystawienia","średnim NBP z dnia poprzedzającego dzień wystawienia faktury","kupna banku"],1,"Średni kurs NBP z dnia poprzedzającego."],
+ ["Rozrachunki","Należności od kontrahentów inwentaryzuje się drogą:",["spisu z natury","uzyskania potwierdzenia salda","weryfikacji"],1,"Potwierdzenie salda; różnice inwentaryzacyjne tu nie występują."],
+ ["Rozrachunki","Zapłata zobowiązania w USD z rachunku bieżącego w PLN — kurs:",["sprzedaży banku","kupna banku","średni NBP z dnia poprzedzającego"],0,"Bank sprzedaje nam USD, żebyśmy mogli zapłacić — kurs sprzedaży."],
+ ["Obrót materiałowy i towarowy","Cena nabycia materiałów obejmuje:",["cenę zakupu i koszty bezpośrednio związane z zakupem (transport, załadunek, cło)","cenę zakupu powiększoną o VAT podlegający odliczeniu","wyłącznie cenę z faktury"],0,"UoR art. 28 ust. 2. VAT podlegający odliczeniu nie wchodzi do ceny nabycia."],
+ ["Obrót materiałowy i towarowy","Saldo Wn konta 300 „Rozliczenie zakupu” na koniec miesiąca oznacza:",["dostawy niefakturowane","materiały (towary) w drodze — faktura jest, dostawy nie ma","zobowiązania wobec dostawców"],1,"Saldo Wn — materiały/towary w drodze (w bilansie w zapasach); saldo Ma — dostawy niefakturowane."],
+ ["Obrót materiałowy i towarowy","Saldo Ma konta 300 „Rozliczenie zakupu” oznacza:",["materiały w drodze","dostawy niefakturowane","odchylenia od cen ewidencyjnych"],1,"Towar przyjęty (PZ), a faktury jeszcze nie ma."],
+ ["Obrót materiałowy i towarowy","Cena ewidencyjna 20 zł/kg, rzeczywista cena nabycia 21 zł/kg. Odchylenie:",["korzystne, Ma 340","niekorzystne, Wn 340","nie występuje"],1,"Cena rzeczywista wyższa od ewidencyjnej → odchylenie niekorzystne → Wn 340."],
+ ["Obrót materiałowy i towarowy","Wskaźnik odchyleń od cen ewidencyjnych liczy się jako:",["odchylenia (Sp + z zakupu) ÷ (zapas pocz. + przychód) w cenach ewidencyjnych","odchylenia ÷ rozchód","odchylenia ÷ zapas końcowy"],0,"Jak w przykładowym zestawie egzaminacyjnym: (1 100 + 1 000) ÷ (44 000 + 40 000) = 2,5%."],
+ ["Obrót materiałowy i towarowy","Rozchód metodą FIFO wycenia się:",["po cenach najpóźniej nabytych","po cenach najwcześniej nabytych","po średniej ważonej"],1,"Pierwsze przyszło — pierwsze wyszło."],
+ ["Obrót materiałowy i towarowy","Niedobór towarów w granicach norm ubytków naturalnych (po decyzji kierownika):",["Wn 731 / Ma 249-2","Wn 761-3 / Ma 249-2","Wn 234-2 / Ma 249-2"],0,"Ubytek naturalny towarów → 731 (tak w rozwiązaniu przykładowego egzaminu); dla materiałów — 401."],
+ ["Obrót materiałowy i towarowy","Nadwyżka materiałów o nieustalonym pochodzeniu — rozliczenie:",["Wn 249-3 / Ma 760-4","Wn 249-3 / Ma 401","Wn 310 / Ma 760-4 bez konta 249-3"],0,"Najpierw Wn 310 / Ma 249-3, potem do PPO: Wn 249-3 / Ma 760-4."],
+ ["Obrót materiałowy i towarowy","Cena sprzedaży netto towaru spadła poniżej ceny nabycia. Odpis:",["Wn 761-2 / Ma 370","Wn 731 / Ma 330","Wn 751-3 / Ma 370"],0,"Odpis aktualizujący zapasy obciąża PKO; w rozwiązaniu zad. 1.3.8 — konto 370."],
+ ["Obrót materiałowy i towarowy","Koszty zakupu towarów są nieistotne. Jednostka może:",["zaliczyć je do kosztów okresu (402) zamiast do ceny nabycia","musi zawsze doliczyć je do ceny","ująć je w PKO"],0,"Można przyjąć cenę zakupu zamiast ceny nabycia, a koszty zakupu ująć w kosztach okresu (wariant b w zad. 1.3.3)."],
+ ["Obrót materiałowy i towarowy","Wydanie z magazynu sprzedanych towarów (rzeczywiste ceny zakupu):",["Wn 731 / Ma 330","Wn 730 / Ma 330","Wn 330 / Ma 731"],0,"WZ: Wn 731 / Ma 330."],
+ ["Środki trwałe","Do wartości początkowej ŚT NIE zalicza się:",["kosztów transportu do miejsca używania","kosztów montażu i uruchomienia","ubezpieczenia OC/AC wykupionego po przyjęciu do używania"],2,"Po przekazaniu do używania to zwykłe koszty okresu."],
+ ["Środki trwałe","Odsetki od kredytu na zakup ŚT naliczone po przekazaniu go do używania:",["zwiększają wartość początkową","są kosztami finansowymi (751-1)","są pozostałymi kosztami operacyjnymi"],1,"Do dnia przekazania — w wartość ŚT (080), potem — koszty finansowe 751-1."],
+ ["Środki trwałe","Amortyzację podatkową rozpoczyna się:",["od dnia przyjęcia do używania","od 1. dnia miesiąca następującego po miesiącu wprowadzenia do ewidencji","od początku roku podatkowego"],1,"Bilansowo — zgodnie z polityką rachunkowości, nie wcześniej niż po przyjęciu do używania."],
+ ["Środki trwałe","Współczynnik w metodzie degresywnej nie może być wyższy niż:",["1,4","2,0","3,0"],1,"Najwyżej 2,0; metody nie stosuje się do budynków i samochodów osobowych."],
+ ["Środki trwałe","Przy sprzedaży ŚT jego wartość netto (niezamortyzowaną) ujmuje się:",["Wn 761-1","Wn 751-1","Wn 400"],0,"LT: Wn 070, Wn 761-1 / Ma 010; cena sprzedaży — 760-1."],
+ ["Środki trwałe","Przychód ze sprzedaży ŚT (wartość netto z faktury):",["Ma 760-1","Ma 730","Ma 700"],0,"Pozostałe przychody operacyjne — przychody ze zbycia niefinansowych aktywów trwałych."],
+ ["Środki trwałe","Wydatki 14 000 zł netto na przebudowę maszyny, zwiększające jej wydajność:",["ulepszenie — przez 080 zwiększa wartość początkową","remont — koszty bieżące","RMK czynne"],0,"Ulepszenie powyżej 10 000 zł w roku → 080 → 010."],
+ ["Środki trwałe","Odpis z tytułu trwałej utraty wartości ŚT:",["Wn 761-2 / Ma 040","Wn 400 / Ma 070","Wn 751-3 / Ma 040"],0,"Nie jest kosztem uzyskania przychodu."],
+ ["Środki trwałe","Leasing operacyjny (podatkowy) u korzystającego:",["raty w kosztach (402), przedmiot w ewidencji pozabilansowej","przedmiot jako ŚT w bilansie korzystającego","raty jako zobowiązania finansowe"],0,"Jak w zad. 1.4.10: raty — 402, przedmiot — ewidencja pozabilansowa 099."],
+ ["Środki trwałe","Otrzymany nieodpłatnie (darowizna) środek trwały:",["Wn 010 / Ma 840-2","Wn 010 / Ma 760-4","Wn 010 / Ma 800"],0,"RMK przychodów, rozliczane równolegle z amortyzacją na 760."],
+ ["Środki trwałe","Maszyna wymagająca montażu — zakup ujmuje się najpierw na:",["080 Środki trwałe w budowie","010 Środki trwałe","401 Zużycie materiałów"],0,"Po zakończeniu montażu OT: Wn 010 / Ma 080."],
+ ["Środki trwałe","Niskocenny składnik (4 000 zł) zgodnie z polityką rachunkowości można:",["odpisać jednorazowo w koszty (zużycie materiałów lub amortyzacja jednorazowa)","wyłącznie amortyzować planowo","ująć jako WNiP"],0,"Trzy warianty zależnie od polityki rachunkowości (zad. 1.4.1, warianty I–III)."]
+];
+const qEl=document.getElementById('quiz');
+function renderQ(){let last='',h='';QZ.forEach((q,i)=>{if(q[0]!==last){h+=`<div class="topic">${q[0]}</div>`;last=q[0]}
+ h+=`<fieldset class="q" id="q${i}" style="border-top:0;border-right:0;border-bottom:0;margin:0"><legend style="padding:0;font-weight:600">${i+1}. ${q[1]}</legend>`+q[2].map((o,j)=>`<label for="q${i}o${j}"><input type="radio" name="q${i}" id="q${i}o${j}" value="${j}"><span>${'abc'[j]}) ${o}</span></label>`).join('')+`<div class="fb" id="qf${i}"></div></fieldset>`});
+ qEl.innerHTML=h;document.getElementById('qScore').textContent=''}
+renderQ();
+document.getElementById('qCheck').addEventListener('click',()=>{let s=0;QZ.forEach((q,i)=>{const sel=document.querySelector(`input[name="q${i}"]:checked`);const ok=sel&&+sel.value===q[3];if(ok)s++;const b=document.getElementById('q'+i);b.classList.remove('ok','bad');b.classList.add(ok?'ok':'bad');const f=document.getElementById('qf'+i);f.innerHTML=(ok?'<b>Dobrze.</b> ':`<b>Poprawnie: ${'abc'[q[3]]}).</b> `)+q[4];f.classList.add('show')});document.getElementById('qScore').textContent=`${s} / ${QZ.length}`});
+document.getElementById('qReset').addEventListener('click',renderQ);
+
+const DR=[
+ ["Wpłata gotówki z kasy do banku (KW), wyciągu jeszcze brak",["139"],["100-1","100"],"Pieniądze wyszły z kasy, ale bank ich jeszcze nie pokazał — są „w drodze” (139). Po otrzymaniu WB: Wn 130-1 / Ma 139."],
+ ["Faktura zakupu materiałów — wartość netto (przez rozliczenie zakupu)",["300-3","300"],["202-1","202"],"Faktura zawsze przechodzi przez 300 w rzeczywistej cenie netto; VAT osobno Wn 221-2."],
+ ["PZ — przyjęcie materiałów w cenie ewidencyjnej",["310"],["300-3","300"],"PZ: ilość × cena ewidencyjna, zawsze w korespondencji z 300."],
+ ["Odchylenie niekorzystne dotyczące zakupionych materiałów",["340"],["300-3","300"],"Odchylenie powstaje na koncie 300: faktura (cena rzeczywista) kontra PZ (cena ewidencyjna). Konta 310 nie ruszamy — jest na nim zawsze tylko cena ewidencyjna."],
+ ["RW — materiały wydane do produkcji (układ rodzajowy)",["401"],["310"],"Układ rodzajowy — 401 „Zużycie materiałów”. Konto 500 to układ kalkulacyjny (przy obu układach dodatkowo Wn 500 / Ma 490)."],
+ ["Korzystne odchylenia przypadające na zużyte materiały",["340"],["401"],"Odchylenie korzystne jest na Ma 340. Przy rozchodzie zdejmujemy je (Wn 340) i zmniejszamy zużycie (Ma 401) — tak w rozwiązaniu zad. 1.3.4. Niekorzystne odwrotnie: Wn 401 / Ma 340."],
+ ["WZ — wydanie sprzedanych towarów (ceny rzeczywiste)",["731"],["330"],"Wartość sprzedanych towarów — 731; towar schodzi z magazynu 330."],
+ ["Faktura sprzedaży towarów — wartość netto",["200-1","200"],["730"],"Należność brutto na 200-1, przychód netto 730, VAT Ma 221-1."],
+ ["Niedobór materiałów ujawniony w inwentaryzacji",["249-2","240-2"],["310"],"Najpierw na konto rozliczeniowe 249-2 — do decyzji kierownika."],
+ ["Niedobór zawiniony — obciążenie magazyniera",["234-2","234"],["249-2","240-2"],"Decyzja zdejmuje niedobór z 249-2. Magazyn 310 został już zmniejszony w poprzedniej operacji — drugi raz go nie ruszamy."],
+ ["Nadwyżka towarów ujawniona w inwentaryzacji",["330"],["249-3","240-3"],"Nadwyżka = więcej towaru → aktywo rośnie → Wn 330. Po decyzji: Wn 249-3 / Ma 760-4."],
+ ["Odpis aktualizujący wartość towarów",["761-2"],["370"],"Odpis = koszt (761-2) + osobne konto korygujące 370. Konta 330 nie zmieniamy; w bilansie 330 − 370."],
+ ["Faktura zakupu maszyny — wartość netto (rozliczenie zakupu ŚT)",["300-2"],["240-1"],"Maszyna gotowa do użytku: przez 300-2; rozrachunek z dostawcą ŚT — 240-1 (nie 202-1). Przez 080 — gdy wymaga montażu albo to budowa."],
+ ["OT — przyjęcie maszyny do używania",["010-3","010"],["300-2"],"OT zamyka konto, na którym zbierano wartość: 300-2 przy zakupie gotowego ŚT, 080 przy budowie lub montażu."],
+ ["Miesięczna amortyzacja maszyny",["400"],["070-3","070"],"Konto 010 zawsze pokazuje wartość początkową. Umorzenie gromadzi się na osobnym koncie korygującym 070; w bilansie 010 − 070."],
+ ["Faktura sprzedaży ŚT — wartość netto",["240-2"],["760-1"],"ŚT to nie towar: należność 240-2, przychód 760-1 (PPO), VAT Ma 221-1."],
+ ["LT — wyksięgowanie umorzenia sprzedanej maszyny",["070-3","070"],["010-3","010"],"Zdejmujemy dotychczasowe umorzenie z konta 010."],
+ ["LT — wartość netto sprzedanej maszyny",["761-1"],["010-3","010"],"Reszta wartości na 010 po zdjęciu umorzenia = wartość netto → 761-1. Wynik = 760-1 − 761-1."],
+ ["Materiały wydane na budowę magazynu",["080"],["310"],"Wszystko, co idzie na budowę, zbiera się na 080."],
+ ["OT — przyjęcie zakończonej budowy magazynu",["010-2","010"],["080"],"OT zamyka konto 080."],
+ ["Odsetki od kredytu inwestycyjnego za okres budowy (pobrane z rachunku)",["080"],["130-1","130"],"Do dnia przekazania odsetki zwiększają koszt wytworzenia (080), potem — 751-1. „Pobrane z rachunku” → 130-1, nie kasa."],
+ ["Remont dachu — faktura usługi obcej, netto",["402"],["202-1","202"],"Remont przywraca stan pierwotny — usługi obce."],
+ ["Odpis aktualizujący należność od odbiorcy w upadłości",["761-2"],["280"],"Krok 1 (wątpliwość): koszt teraz (761-2), należność zostaje na 200-1, korekta — na 280."],
+ ["Nieściągalność należności, na którą był odpis",["280"],["200-1","200"],"Krok 2 (pewna nieściągalność): spisujemy należność w ciężar utworzonego odpisu — nowego kosztu nie ma."],
+ ["Dodatnia różnica kursowa przy wpływie należności w EUR",["200-2"],["750-5"],"Wpłynęło więcej PLN, niż zaksięgowano → na 200-2 zostaje saldo Ma → zamykamy Wn 200-2. Dodatnia różnica = przychód → zawsze Ma 750-5. Kontrahenci zagraniczni — 200-2."],
+ ["Wypłata zaliczki na delegację z kasy krajowej",["234-2","234"],["100-1","100"],"Pracownik musi się rozliczyć → należność od pracownika 234-2."],
+ ["Rozliczenie delegacji — koszty podróży (układ rodzajowy)",["409"],["234-2","234"],"Koszty podróży służbowych — 409 w szkoleniowym wykazie kont."],
+ ["Wpływ zaliczki od odbiorcy na rachunek bieżący",["130-1","130"],["204-1","204"],"Zaliczka to nie należność, tylko zobowiązanie do dostawy → 204-1. VAT od zaliczki: Wn 204-1 / Ma 221-1."]
+];
+const norm=s=>String(s||'').toLowerCase().replace(/[\s–—]/g,m=>m.trim()?'-':'');
+function drill(arr,pre){
+ const el=document.getElementById(pre+'List');
+ el.innerHTML=arr.map((d,i)=>`<div class="dr"><span class="no">${i+1}</span><span class="txt">${d[0]}</span><input type="text" id="${pre}w${i}" aria-label="Operacja ${i+1}, konto Wn" placeholder="Wn"><input type="text" id="${pre}m${i}" aria-label="Operacja ${i+1}, konto Ma" placeholder="Ma"><span class="ans" id="${pre}a${i}"><b>Wn ${d[1][0]} / Ma ${d[2][0]}</b> — ${d[3]}</span></div>`).join('');
+ document.getElementById(pre+'Check').addEventListener('click',()=>{let s=0;arr.forEach((d,i)=>{const w=document.getElementById(pre+'w'+i),m=document.getElementById(pre+'m'+i);const okw=d[1].includes(norm(w.value)),okm=d[2].includes(norm(m.value));[[w,okw],[m,okm]].forEach(([e,o])=>{e.classList.remove('ok','bad');e.classList.add(o?'ok':'bad')});if(okw&&okm)s++;else document.getElementById(pre+'a'+i).classList.add('show')});document.getElementById(pre+'Score').textContent=`${s} / ${arr.length}`});
+ document.getElementById(pre+'Show').addEventListener('click',()=>arr.forEach((d,i)=>document.getElementById(pre+'a'+i).classList.add('show')));
+}
+drill(DR,'d');
+
+const T=[
+{t:"Zadanie 1. Materiały w cenach ewidencyjnych",tag:"obrót materiałowy · ~25 min",
+ a:`„DREWEX sp. z o.o.” ewidencjonuje koszty w układzie rodzajowym, materiały — w stałych cenach ewidencyjnych (materiał „M”: <b>20,00 zł/kg</b>), koszty zakupu zwiększają cenę nabycia. Czynny podatnik VAT, stawka 23%.<br>Salda na 1.03: <b>310</b> Materiały 40 000 (2 000 kg); <b>340</b> Odchylenia od cen ewidencyjnych materiałów 800 (Wn).`,
+ o:["FA — zakup 3 000 kg materiału „M” po 21,00 zł/kg netto + VAT.","FA — transport dostawy z op. 1: 1 500 zł netto + VAT.","PZ — przyjęto do magazynu 3 000 kg.","PK — odchylenia od cen ewidencyjnych dotyczące dostawy.","RW — wydano do produkcji 3 500 kg.","Protokół inwentaryzacji 31.03: niedobór 50 kg, uznany za ubytek naturalny w granicach norm.","PK — rozliczono odchylenia przypadające na rozchód (op. 5 i 6).","FA — zakup 1 000 kg po 21,50 zł netto + VAT; materiał do 31.03 nie dotarł."],
+ p:"Zaksięguj operacje; oblicz wskaźnik odchyleń; zamknij konta 310, 340, 300-3; ustal wartość materiałów w bilansie i zinterpretuj saldo 300-3.",
+ c:[["Odchylenia z zakupu (op. 4), zł",4500],["Wskaźnik odchyleń, %",5.3],["Odchylenia na rozchód RW, zł",3710],["Saldo końcowe 310, zł",29000],["Saldo końcowe 340 (Wn), zł",1537],["Saldo 300-3 (Wn), zł",21500],["Materiały w bilansie, zł",52037],["Zużycie materiałów 401 razem, zł",74763]],
+ s:[["1","FA zakup — netto","63 000","300-3","202-1"],["1","FA zakup — VAT","14 490","221-2","202-1"],["2","FA transport — netto","1 500","300-3","202-1"],["2","FA transport — VAT","345","221-2","202-1"],["3","PZ 3 000 kg × 20","60 000","310","300-3"],["4","Odchylenie: 64 500 − 60 000 (niekorzystne)","4 500","340","300-3"],["5","RW 3 500 kg × 20","70 000","401","310"],["6a","Niedobór 50 kg × 20","1 000","249-2","310"],["6b","Ubytek naturalny","1 000","401","249-2"],["7","Odchylenia: 71 000 × 5,3% (3 710 + 53)","3 763","401","340"],["8","FA — netto (materiał w drodze)","21 500","300-3","202-1"],["8","FA — VAT","4 945","221-2","202-1"]],
+ n:`Wskaźnik = (800 + 4 500) ÷ (40 000 + 60 000) × 100 = <b>5,3%</b>. Odchylenia na RW: 70 000 × 5,3% = 3 710; na niedobór: 1 000 × 5,3% = 53.<br>310: 100 000 − 71 000 = <b>29 000</b> (kontrola: 1 450 kg × 20). 340: 5 300 − 3 763 = <b>1 537</b> Wn (= 29 000 × 5,3%).<br>300-3: saldo Wn <b>21 500</b> — materiał w drodze (faktura jest, dostawy nie ma); w bilansie w zapasach.<br>Bilans, materiały: 29 000 + 1 537 + 21 500 = <b>52 037</b>.`},
+{t:"Zadanie 2. Towary w cenach zakupu, FIFO",tag:"obrót towarowy · ~25 min",
+ a:`Hurtownia „KAMA sp. z o.o.”: towary w rzeczywistych cenach zakupu, koszty zakupu w koszty okresu (402), rozchód <b>FIFO</b>, VAT 23%.<br>Saldo 1.04: <b>330</b> Towary 20 000 (400 szt. × 50 zł).`,
+ o:["5.04 FA + PZ — zakup 600 szt. po 55 zł netto (przez 300-4).","5.04 FA — transport dostawy z op. 1: 800 zł netto + VAT.","12.04 FA + WZ — sprzedaż 700 szt. po 80 zł netto.","20.04 FA + PZ — zakup 500 szt. po 58 zł netto.","25.04 FA + WZ — sprzedaż 300 szt. po 82 zł netto.","30.04 inwentaryzacja: stan rzeczywisty 490 szt.; niedobór uznano za ubytek naturalny w granicach norm.","30.04 cena sprzedaży netto towaru spadła do 56 zł/szt. — odpis aktualizujący (PK)."],
+ p:"Zaksięguj; ustal wartość rozchodu FIFO; wynik na sprzedaży towarów (przychody − wartość sprzedanych towarów − koszty zakupu); wartość bilansową towarów; rozlicz VAT. Dodatkowo: wartość WZ z 12.04 metodą średniej ważonej (ciągłej).",
+ c:[["WZ 12.04 (FIFO), zł",36500],["WZ 25.04 (FIFO), zł",16500],["Niedobór, zł",580],["Odpis aktualizujący, zł",980],["Towary w bilansie, zł",27440],["Wynik na sprzedaży towarów, zł",26220],["VAT do zapłaty, zł",4094],["WZ 12.04 — średnia ważona, zł",37100]],
+ s:[["1a","FA zakup 600 × 55 — netto","33 000","300-4","202-1"],["1a","FA — VAT","7 590","221-2","202-1"],["1b","PZ","33 000","330","300-4"],["2","Transport — netto","800","402","202-1"],["2","Transport — VAT","184","221-2","202-1"],["3a","FA sprzedaż 700 × 80 — brutto / netto / VAT","68 880","200-1","730 (56 000), 221-1 (12 880)"],["3b","WZ: 400 × 50 + 300 × 55","36 500","731","330"],["4a","FA zakup 500 × 58 — netto","29 000","300-4","202-1"],["4a","FA — VAT","6 670","221-2","202-1"],["4b","PZ","29 000","330","300-4"],["5a","FA sprzedaż 300 × 82 — brutto / netto / VAT","30 258","200-1","730 (24 600), 221-1 (5 658)"],["5b","WZ: 300 × 55","16 500","731","330"],["6a","Niedobór 10 szt. × 58","580","249-2","330"],["6b","Ubytek naturalny","580","731","249-2"],["7","Odpis 490 × (58 − 56)","980","761-2","370"]],
+ n:`Ilości: 400 + 600 − 700 + 500 − 300 = 500 szt. w księgach; rzeczywiście 490 → niedobór 10 szt. (z partii po 58 zł).<br>330: 490 × 58 = 28 420; bilans: 28 420 − 980 = <b>27 440</b>.<br>Wynik na sprzedaży: 80 600 − (36 500 + 16 500 + 580) − 800 = <b>26 220</b> (odpis 980 to PKO, poza tym wynikiem).<br>VAT: należny 18 538 − naliczony 14 444 = <b>4 094</b> do zapłaty (przeksięgowania na 220-1).<br>Średnia ważona: (20 000 + 33 000) ÷ 1 000 = 53 zł → WZ 12.04 = 700 × 53 = <b>37 100</b>; potem (15 900 + 29 000) ÷ 800 = 56,125 zł.`},
+{t:"Zadanie 3. Zakup, amortyzacja i sprzedaż maszyny",tag:"środki trwałe · ~25 min",
+ a:`„AUTO-SERWIS sp. z o.o.” — ŚT ewidencjonuje przez 300-2 i 240-1, amortyzacja liniowa od miesiąca następującego po przyjęciu, stawka dla maszyny <b>14%</b>. VAT w pełni odliczalny, 23%.`,
+ o:["10.03.2026 FA — maszyna diagnostyczna 96 000 zł netto + VAT.","12.03 FA — transport maszyny 1 500 zł netto + VAT.","14.03 FA — montaż i uruchomienie 2 500 zł netto + VAT.","15.03 OT — przyjęcie maszyny do używania.","20.03 FA — szkolenie pracowników z obsługi maszyny 800 zł (zw. z VAT).","25.03 WB — zapłata za maszynę (op. 1).","PK — amortyzacja za kwiecień 2026.","30.06.2028 FA — sprzedaż maszyny za 70 000 zł netto + VAT; LT (amortyzacja naliczona do końca czerwca 2028 włącznie)."],
+ p:"Ustal wartość początkową i plan amortyzacji (miesięczna, 2026, 2027); umorzenie i wartość netto na dzień sprzedaży; wynik ze sprzedaży. Dodatkowo: odpisy metodą degresywną (współczynnik 2,0) w latach 2026–2029 i rok przejścia na liniową.",
+ c:[["Wartość początkowa, zł",100000],["Amortyzacja miesięczna, zł",1166.67],["Amortyzacja za 2026, zł",10500],["Umorzenie na 30.06.2028, zł",31500],["Wartość netto przy sprzedaży, zł",68500],["Wynik ze sprzedaży (+ zysk), zł",1500],["Degresywna 2026, zł",21000],["Degresywna 2027, zł",22120]],
+ s:[["1","FA maszyna — netto","96 000","300-2","240-1"],["1","FA — VAT","22 080","221-2","240-1"],["2","Transport — netto","1 500","300-2","240-1"],["2","Transport — VAT","345","221-2","240-1"],["3","Montaż — netto","2 500","300-2","240-1"],["3","Montaż — VAT","575","221-2","240-1"],["4","OT","100 000","010-3","300-2"],["5","Szkolenie (nie zwiększa WP)","800","402","202-1"],["6","Zapłata","118 080","240-1","130-1"],["7","Amortyzacja IV: 100 000 × 14% ÷ 12","1 166,67","400","070-3"],["8a","FA sprzedaż — brutto / netto / VAT","86 100","240-2","760-1 (70 000), 221-1 (16 100)"],["8b","LT — umorzenie","31 500","070-3","010-3"],["8b","LT — wartość netto","68 500","761-1","010-3"]],
+ n:`Roczna 14 000; 2026: kwiecień–grudzień 9 × 1 166,67 = <b>10 500</b>; 2027: 14 000; 2028: styczeń–czerwiec 7 000 → umorzenie <b>31 500</b>; netto 68 500; wynik 70 000 − 68 500 = <b>+1 500</b> (760-1 vs 761-1).<br>Degresywna 28%: 2026 — 100 000 × 28% × 9/12 = <b>21 000</b>; 2027 — 79 000 × 28% = <b>22 120</b>; 2028 — 56 880 × 28% = 15 926,40 (&gt; 14 000, zostaje); 2029 — 40 953,60 × 28% = 11 467,01 &lt; 14 000 → <b>od 2029 liniowa</b> 14 000 rocznie.`},
+{t:"Zadanie 4. Budowa, ulepszenie, remont, likwidacja",tag:"środki trwałe · ~20 min",
+ a:`„BUDMAX sp. z o.o.”. Salda: 010-3 maszyna „X” 80 000, 070-3 60 000; 010-5 regał magazynowy 12 000, 070-5 9 600; 310 Materiały 50 000. Polityka: niskocenne (≤ 10 000 zł) — jednorazowo w zużycie materiałów.`,
+ o:["FA wykonawcy — budowa magazynu: 200 000 zł netto + VAT.","RW — materiały z magazynu na budowę: 18 000 zł.","WB — wpływ kredytu inwestycyjnego 150 000 zł.","WB — bank pobrał odsetki od kredytu za okres budowy: 3 200 zł.","FA — nadzór inwestorski 6 000 zł netto + VAT.","OT — przyjęcie magazynu do używania.","WB — odsetki od kredytu za miesiąc po oddaniu magazynu: 900 zł.","FA — modernizacja maszyny „X” (wzrost wydajności) 14 000 zł netto + VAT; OT ulepszenia.","FA — remont dachu biurowca 7 000 zł netto + VAT.","LT — likwidacja regału zniszczonego w pożarze.","FA — 5 krzeseł biurowych po 900 zł netto + VAT, oddane do używania."],
+ p:"Zaksięguj; ustal wartość początkową magazynu i nową wartość maszyny; miesięczną amortyzację magazynu (2,5%) i maszyny po ulepszeniu (14%); skutek likwidacji dla wyniku.",
+ c:[["Wartość początkowa magazynu, zł",227200],["Amortyzacja miesięczna magazynu, zł",473.33],["Nowa wartość początkowa maszyny „X”, zł",94000],["Amortyzacja miesięczna maszyny po ulepszeniu, zł",1096.67],["Strata z likwidacji regału (761-1), zł",2400],["Koszty finansowe (odsetki po oddaniu), zł",900],["VAT naliczony razem, zł",53245]],
+ s:[["1","FA budowa — netto","200 000","080","240-1"],["1","FA — VAT","46 000","221-2","240-1"],["2","RW na budowę","18 000","080","310"],["3","Kredyt","150 000","130-1","134"],["4","Odsetki w okresie budowy","3 200","080","130-1"],["5","Nadzór — netto","6 000","080","240-1"],["5","Nadzór — VAT","1 380","221-2","240-1"],["6","OT magazyn","227 200","010-2","080"],["7","Odsetki po oddaniu","900","751-1","130-1"],["8","Modernizacja — netto","14 000","080","240-1"],["8","Modernizacja — VAT","3 220","221-2","240-1"],["8","OT ulepszenia","14 000","010-3","080"],["9","Remont — netto","7 000","402","202-1"],["9","Remont — VAT","1 610","221-2","202-1"],["10","LT — umorzenie","9 600","070-5","010-5"],["10","LT — wartość netto","2 400","761-1","010-5"],["11","Krzesła — netto (niskocenne)","4 500","401","202-1"],["11","Krzesła — VAT","1 035","221-2","202-1"]],
+ n:`Magazyn: 200 000 + 18 000 + 3 200 + 6 000 = <b>227 200</b>; odsetki po oddaniu (900) — już koszty finansowe. Amortyzacja: 227 200 × 2,5% ÷ 12 = <b>473,33</b>.<br>Maszyna: 80 000 + 14 000 = <b>94 000</b> (ulepszenie &gt; 10 000 zł); 94 000 × 14% ÷ 12 = 1 096,67.<br>Remont przywraca stan pierwotny — koszt bieżący. Krzesła: ewidencja ilościowa pozabilansowa.`},
+{t:"Zadanie 5. Kasa walutowa EUR, zaliczka, przewalutowanie",tag:"aktywa pieniężne · ~25 min",
+ a:`„ORBIS sp. z o.o.”. Saldo 1.12: <b>100-2</b> Kasa walutowa 200 EUR = 860 zł (kurs 4,30, wpływ z własnego rachunku walutowego); 130-1 50 000 zł. Polityka: zakup walut — kurs sprzedaży banku; sprzedaż — kurs kupna; obrót własnymi środkami — kurs historyczny; koszty — średni NBP z dnia poprzedzającego; rozchód <b>FIFO</b>.`,
+ o:["3.12 — zakup w banku 500 EUR po kursie sprzedaży 4,35 (WB z rachunku bieżącego, KP).","5.12 — KW: zaliczka dla pracownika 600 EUR na podróż służbową.","12.12 — rozliczenie: koszty podróży 520 EUR (średni NBP z 11.12: 4,28), zwrot 80 EUR do kasy.","20.12 — sprzedaż w banku 50 EUR z kasy po kursie kupna 4,25 (KW, WB).","31.12 — wycena: średni NBP 4,32."],
+ p:"Prowadź ewidencję w PLN i EUR; ustal różnice kursowe (księgowe i podatkowe); zamknij 100-2.",
+ c:[["Wartość zakupionych 500 EUR, zł",2175],["Wartość wypłaconej zaliczki, zł",2600],["Koszty podróży, zł",2225.6],["Zwrot 80 EUR do kasy, zł",348],["Różnica kursowa na rozliczeniu zaliczki (ujemna), zł",26.4],["Różnica przy sprzedaży 50 EUR (ujemna), zł",5],["Różnica z wyceny 31.12 (ujemna), zł",3.9],["Saldo 100-2 po wycenie, zł",561.6]],
+ s:[["1a","WB: przelew na zakup waluty","2 175","139","130-1"],["1b","KP: 500 EUR × 4,35","2 175","100-2","139"],["2","KW: 200 × 4,30 + 400 × 4,35","2 600","234-2","100-2"],["3a","Koszty podróży 520 × 4,28","2 225,60","409","234-2"],["3b","KP zwrot 80 × 4,35 (historyczny)","348,00","100-2","234-2"],["3c","Różnica ujemna na zaliczce","26,40","751-4","234-2"],["4a","KW: 50 EUR × 4,25 (kurs kupna)","212,50","139","100-2"],["4b","WB: wpływ PLN","212,50","130-1","139"],["4c","Różnica: 50 × (4,35 − 4,25)","5,00","751-4","100-2"],["5","Wycena: 130 × (4,35 − 4,32)","3,90","751-4","100-2"]],
+ n:`EUR: 200 + 500 − 600 + 80 − 50 = <b>130</b>. Po wypłacie zaliczki w kasie zostaje 100 EUR po 4,35; zwrot wraca po 4,35 → 180 EUR po 4,35; po sprzedaży 130 × 4,35 = 565,50; po wycenie 130 × 4,32 = <b>561,60</b>.<br>Zaliczka: wydano 2 600, koszty 2 225,60 + zwrot 348 = 2 573,60 → 26,40 ujemna.<br>Księgowo ujemne: 26,40 + 5,00 + 3,90 = <b>35,30</b> (RZiS: koszty finansowe). Podatkowo (art. 15a): 26,40 + 5,00 = <b>31,40</b>; wycena 3,90 — niezrealizowana.`},
+{t:"Zadanie 6. Odpisy aktualizujące i rozrachunki zagraniczne",tag:"rozrachunki · ~20 min",
+ a:`„LIDER S.A.”. Salda: <b>200-1</b> 46 440 — odbiorca A 24 600 (brutto), B 12 000, C 3 690, D 6 150; <b>200-2</b> odbiorca DE 5 000 EUR = 22 000 zł (4,40); <b>202-2</b> dostawca US 3 000 USD = 11 700 zł (3,90); <b>280</b> — brak.`,
+ o:["Sąd ogłosił upadłość odbiorcy A; należność niezabezpieczona — odpis aktualizujący 100%.","Nota odsetkowa dla odbiorcy B — 300 zł.","B zapłacił należność wraz z odsetkami (WB).","DE zapłacił 5 000 EUR na rachunek walutowy; średni NBP z dnia poprzedzającego 4,35.","Zapłacono dostawcy US 3 000 USD z rachunku bieżącego w PLN po kursie sprzedaży banku 3,98.","Otrzymano postanowienie komornika o nieściągalności należności od A.","Należność od C uległa przedawnieniu (bez odpisu).","Odbiorca D kwestionuje należność — odpis aktualizujący 50%."],
+ p:"Zaksięguj; zamknij 200-1 i 280; ustal wartość bilansową należności z tytułu dostaw, różnice kursowe i skutki podatkowe.",
+ c:[["Saldo 200-1, zł",6150],["Saldo 280 (Ma), zł",3075],["Należności z dostaw w bilansie (krajowe), zł",3075],["Odpisy w PKO 761-2 razem, zł",27675],["Ujemne różnice kursowe razem, zł",490],["KUP z tytułu nieściągalności A (netto), zł",20000]],
+ s:[["1","Odpis — A","24 600","761-2","280"],["2","Odsetki — B","300","200-1","750-2"],["3","Wpłata B","12 300","130-1","200-1"],["4a","Wpływ 5 000 EUR × 4,35","21 750","130-3","200-2"],["4b","Różnica ujemna 22 000 − 21 750","250","751-4","200-2"],["5a","Zapłata 3 000 USD × 3,98","11 940","202-2","130-1"],["5b","Różnica ujemna 11 940 − 11 700","240","751-4","202-2"],["6","Nieściągalność A — wykorzystanie odpisu","24 600","280","200-1"],["7","Przedawnienie C","3 690","761-3","200-1"],["8","Odpis 50% — D","3 075","761-2","280"]],
+ n:`200-1: 46 440 + 300 − 12 300 − 24 600 − 3 690 = <b>6 150</b> (tylko D). 280: 24 600 + 3 075 − 24 600 = <b>3 075</b>. Bilans: 6 150 − 3 075 = <b>3 075</b>.<br>Podatki: odpis 24 600 w chwili tworzenia — nie KUP; po udokumentowaniu nieściągalności KUP = część stanowiąca przychód, bez VAT: 24 600 ÷ 1,23 = <b>20 000</b>. Przedawniona C — nie KUP. Odpis D — nie KUP.`}
+];
+const fmt=x=>x.toLocaleString('pl-PL',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2});
+function num(s){s=String(s||'').replace(/zł|%/gi,'').replace(/[\s ]/g,'');if(!s)return null;if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else if(s.includes(','))s=s.replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=Number(s);return isNaN(n)?NaN:n}
+document.getElementById('tasks').innerHTML=T.map((t,i)=>`<article class="task" id="z${i+1}"><div class="head"><h3>${t.t}</h3><span class="tag">${t.tag}</span></div><p>${t.a}</p><ol>${t.o.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Polecenia:</b> ${t.p}</p>
+<div class="checks">${t.c.map((c,k)=>`<label for="c${i}_${k}">${c[0]}<input type="text" inputmode="decimal" id="c${i}_${k}"></label>`).join('')}</div>
+<div class="btns" style="align-items:center"><button type="button" data-ck="${i}">Sprawdź wyniki</button><button type="button" class="g" data-sl="${i}">Pokaż rozwiązanie</button><span class="res" id="r${i}"></span></div>
+<div class="sol" id="s${i}"><div class="scroll"><table class="stack"><thead><tr><th>Op.</th><th>Treść</th><th class="n">Kwota</th><th>Wn</th><th>Ma</th></tr></thead><tbody>${t.s.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="acc">${r[3]}</td><td class="acc">${r[4]}</td></tr>`).join('')}</tbody></table></div><div class="note">${t.n}</div><div class="small">Kontrolne odpowiedzi: ${t.c.map(c=>c[0].replace(/, (zł|%)$/,'')+' — '+fmt(c[1])).join('; ')}.</div></div></article>`).join('');
+document.getElementById('tasks').addEventListener('click',e=>{const b=e.target;if(b.dataset.ck!==undefined){const i=+b.dataset.ck;let s=0;T[i].c.forEach((c,k)=>{const el=document.getElementById(`c${i}_${k}`),v=num(el.value);const ok=v!==null&&!isNaN(v)&&Math.abs(v-c[1])<0.011;el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad');if(ok)s++});const r=document.getElementById('r'+i);r.textContent=`${s} / ${T[i].c.length} poprawnie`;r.className='res '+(s===T[i].c.length?'ok':'bad')}if(b.dataset.sl!==undefined){document.getElementById('s'+b.dataset.sl).classList.toggle('show')}});
+
+let left=3600,timer=null;const tm=document.getElementById('tm'),clock=document.getElementById('clock'),bs=document.getElementById('tStart');
+const show=()=>{tm.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};
+bs.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;bs.textContent='Dalej';clock.classList.remove('run')}else{timer=setInterval(()=>{if(left>0){left--;show()}else{clearInterval(timer);timer=null;tm.textContent='Koniec';clock.classList.remove('run')}},1000);bs.textContent='Pauza';clock.classList.add('run')}});
+document.getElementById('tReset').addEventListener('click',()=>{clearInterval(timer);timer=null;left=3600;show();bs.textContent='Start';clock.classList.remove('run')});
+}
+</script>
+</body>
+</html>
