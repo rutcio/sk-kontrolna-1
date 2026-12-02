@@ -2,6 +2,8 @@
 
 Strona do powtórki przed pracą kontrolną nr 1 (kurs dla samodzielnych księgowych 2026/2027, termin 6.12.2026, 9:00, 60 minut).
 
+**Strona:** https://rutcio.github.io/sk-kontrolna-1/
+
 **Zakres:** aktywa pieniężne · rozrachunki · obrót towarowy i materiałowy · środki trwałe.
 
 ## Co jest na stronie
