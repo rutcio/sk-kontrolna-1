@@ -141,7 +141,7 @@ window.TASKS=[
 "t": "OB",
 "title": "Towary w cenach zakupu, FIFO",
 "time": "~25 min",
-"a": "Hurtownia „KAMA sp. z o.o.”: towary w rzeczywistych cenach zakupu, koszty zakupu w koszty okresu (402), rozchód <b>FIFO</b>, VAT 23%.<br>Saldo 1.04: <b>330</b> Towary 20 000 (400 szt. × 50 zł).",
+"a": "Hurtownia „HURTEX sp. z o.o.”: towary w rzeczywistych cenach zakupu, koszty zakupu w koszty okresu (402), rozchód <b>FIFO</b>, VAT 23%.<br>Saldo 1.04: <b>330</b> Towary 20 000 (400 szt. × 50 zł).",
 "o": [
 "5.04 FA + PZ — zakup 600 szt. po 55 zł netto (przez 300-4).",
 "5.04 FA — transport dostawy z op. 1: 800 zł netto + VAT.",
