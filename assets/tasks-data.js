@@ -1010,7 +1010,7 @@ window.TASKS=[
 "t": "RZ",
 "title": "Zaliczki, kompensata, odsetki, przedawnienie",
 "time": "~20 min",
-"a": "„MEBLOTEX sp. z o.o.”, czynny podatnik VAT (23%).<br>Salda 1.11: <b>200-1</b> Rozrachunki z odbiorcami 17 220 — A 9 840, B 4 920 (termin zapłaty minął ponad 3 lata temu), C 2 460; <b>202-1</b> Rozrachunki z dostawcami 15 990 — A 3 690, D 12 300; <b>280</b> — brak.",
+"a": "„MEBLOTEX sp. z o.o.”, czynny podatnik VAT (23%). Zaliczki ewidencjonuje na kontach 204-1 Zaliczki otrzymane i 204-3 Zafakturowane zaliczki otrzymane oraz 203-1 Zaliczki przekazane i 203-6 Zafakturowane zaliczki przekazane.<br>Salda 1.11: <b>200-1</b> Rozrachunki z odbiorcami 17 220 — A 9 840, B 4 920 (termin zapłaty minął ponad 3 lata temu), C 2 460; <b>202-1</b> Rozrachunki z dostawcami 15 990 — A 3 690, D 12 300; <b>280</b> — brak.",
 "o": [
 "WB — odbiorca E wpłacił zaliczkę na dostawę mebli 24 600 zł (brutto).",
 "Wystawiono fakturę zaliczkową dla E.",
@@ -1023,7 +1023,7 @@ window.TASKS=[
 "WB — przekazano dostawcy F zaliczkę na materiały 6 150 zł (brutto); otrzymano fakturę zaliczkową.",
 "31.12 — odbiorca A ma trudności płatnicze: odpis aktualizujący 50% pozostałej należności."
 ],
-"p": "Zaksięguj; zamknij konta 200-1, 202-1, 203-1, 204-1, 280; ustal pozycje bilansowe i skutki podatkowe (odsetki, przedawnienie, odpis).",
+"p": "Zaksięguj; zamknij konta 200-1, 202-1, 203-1, 203-6, 204-1, 204-3, 280; ustal pozycje bilansowe i skutki podatkowe (odsetki, przedawnienie, odpis).",
 "c": [
 [
 "Saldo 200-1, zł",
@@ -1034,11 +1034,15 @@ window.TASKS=[
 0
 ],
 [
-"Saldo 204-1 (Ma), zł",
+"Saldo 204-1, zł",
+0
+],
+[
+"Saldo 204-3 (Ma), zł",
 20000
 ],
 [
-"Saldo 203-1 (Wn), zł",
+"Saldo 203-6 (Wn), zł",
 5000
 ],
 [
@@ -1064,10 +1068,10 @@ window.TASKS=[
 ],
 [
 "2",
-"VAT z faktury zaliczkowej: 24 600 × 23/123",
-"4 600",
+"Faktura zaliczkowa: VAT 24 600 × 23/123 = 4 600; netto 20 000",
+"24 600",
 "204-1",
-"221-1"
+"221-1 (4 600), 204-3 (20 000)"
 ],
 [
 "3",
@@ -1120,9 +1124,9 @@ window.TASKS=[
 ],
 [
 "9b",
-"VAT z faktury zaliczkowej F: 6 150 × 23/123",
-"1 150",
-"221-2",
+"Faktura zaliczkowa od F: VAT 6 150 × 23/123 = 1 150; netto 5 000",
+"6 150",
+"221-2 (1 150), 203-6 (5 000)",
 "203-1"
 ],
 [
@@ -1133,7 +1137,7 @@ window.TASKS=[
 "280"
 ]
 ],
-"n": "200-1: 17 220 + 85 − 3 690 − 2 545 − 4 920 = <b>6 150</b> (tylko A). 202-1: 15 990 + 140 − 3 690 − 12 440 = <b>0</b>.<br>Bilans: należności z dostaw 6 150 − 3 075 = <b>3 075</b>; zaliczki na dostawy (aktywa, w zapasach) <b>5 000</b>; zaliczki otrzymane na dostawy (zobowiązania) <b>20 000</b>.<br>Podatki: odsetki 85 — przychód w chwili otrzymania; odsetki 140 — KUP w chwili zapłaty; przedawniona należność 4 920 — nie KUP; odpis 3 075 — nie KUP w chwili tworzenia."
+"n": "Faktura zaliczkowa zamyka 204-1: VAT → 221-1, netto → 204-3 (tak jak w przykładowym zestawie egzaminacyjnym nr 1). U dostawcy F analogicznie: 203-1 → 221-2 i 203-6.<br>200-1: 17 220 + 85 − 3 690 − 2 545 − 4 920 = <b>6 150</b> (tylko A). 202-1: 15 990 + 140 − 3 690 − 12 440 = <b>0</b>. 204-1 i 203-1: <b>0</b>.<br>Bilans: należności z dostaw 6 150 − 3 075 = <b>3 075</b>; zaliczki na dostawy (aktywa, w zapasach) — 203-6 <b>5 000</b>; zaliczki otrzymane na dostawy (zobowiązania) — 204-3 <b>20 000</b>.<br>Przy fakturze końcowej dla E: Wn 200-1 / Ma 730 i 221-1 (pozostała część), a zafakturowaną zaliczkę przeksięgowuje się Wn 204-3 / Ma 730.<br>Podatki: odsetki 85 — przychód w chwili otrzymania; odsetki 140 — KUP w chwili zapłaty; przedawniona należność 4 920 — nie KUP; odpis 3 075 — nie KUP w chwili tworzenia."
 },
 {
 "t": "OB",

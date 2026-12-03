@@ -252,7 +252,7 @@ window.DR=[
 "204-1",
 "204"
 ],
-"e": "Zaliczka to nie należność, tylko zobowiązanie do dostawy → 204-1. VAT od zaliczki: Wn 204-1 / Ma 221-1."
+"e": "Zaliczka to nie należność, tylko zobowiązanie do dostawy → 204-1. Faktura zaliczkowa: Wn 204-1 / Ma 221-1 (VAT) i Ma 204-3 (netto) — 204-1 się zamyka. Przy fakturze końcowej: Wn 204-3 / Ma 730."
 },
 {
 "t": "RZ",
@@ -360,7 +360,7 @@ window.DR=[
 "m": [
 "203-1"
 ],
-"e": "VAT naliczony z faktury zaliczkowej (w materiałach kursu dodatkowo subkonto 203-6)."
+"e": "VAT naliczony z faktury zaliczkowej: Wn 221-2 / Ma 203-1; w tym samym dekrecie netto Wn 203-6 Zafakturowane zaliczki — 203-1 się zamyka."
 },
 {
 "t": "RZ",

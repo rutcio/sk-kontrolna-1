@@ -261,7 +261,7 @@ window.QZ=[
 "rozliczenie międzyokresowe przychodów"
 ],
 "a": 1,
-"e": "Zaliczka otrzymana = obowiązek dostawy → zobowiązania („zaliczki otrzymane na dostawy i usługi”); konto 204-1."
+"e": "Zaliczka otrzymana = obowiązek dostawy → zobowiązania („zaliczki otrzymane na dostawy i usługi”); konta 204-1, po fakturze zaliczkowej — 204-3."
 },
 {
 "t": "RZ",
@@ -272,7 +272,7 @@ window.QZ=[
 "inwestycjach krótkoterminowych"
 ],
 "a": 1,
-"e": "Aktywa B.I.5 „Zaliczki na dostawy i usługi”; konto 203-1."
+"e": "Aktywa B.I.5 „Zaliczki na dostawy i usługi”; konta 203-1, po fakturze zaliczkowej — 203-6."
 },
 {
 "t": "RZ",
